@@ -5,6 +5,9 @@ An MCP App proof of concept for shoppers who want to adapt a recipe and decide w
 - [Customer scope of work](SPEC.md)
 - [Alpic Playground](https://du-bruit-recipe-plan-9e77d48a.alpic.live/try)
 - [Hosted MCP endpoint](https://du-bruit-recipe-plan-9e77d48a.alpic.live/mcp)
+- [Customer demo video](https://github.com/paradoux/du-bruit-recipe-planner/releases/tag/v1.0.0)
+
+In the Playground, select **24 madeleines pour l’apéro** to start the walkthrough.
 
 ## Run locally
 
