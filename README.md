@@ -7,7 +7,7 @@ An MCP App proof of concept for shoppers who want to adapt a recipe and decide w
 - [Hosted MCP endpoint](https://du-bruit-recipe-plan-9e77d48a.alpic.live/mcp)
 - [Customer demo video](https://github.com/paradoux/du-bruit-recipe-planner/releases/tag/v1.1.0)
 
-In the Playground, select **24 madeleines en 30 min au four** to try the time and budget walkthrough.
+In the Playground, select **Que me manque-t-il pour pâtisser ?** to try the equipment checklist, or **24 madeleines en 30 min au four** for the time and budget walkthrough.
 
 ## Run locally
 
@@ -34,6 +34,8 @@ For a reproducible test, invoke the tool with:
 ```
 
 The initial plan selects the 12-cavity Patisse tin for two batches. Select the Lékué tin for three batches, then mark the tin as already owned and enter eight cavities to calculate three batches with a €0 tin cost.
+
+For equipment suggestions, try the lemon curd recipe with `"ownedEquipment": ["large-bowl", "fork", "pan"]`. The app counts the bowl and fork as substitutes and suggests a zester. Checking **J’ai une râpe fine** clears that suggestion. Utensil prices are indicative and separate from the tin budget.
 
 For a tighter scenario, add `"maxBakeMinutes": 30` and set `budgetCents` to `1800`. The Patisse fits the oven time at €19.95. The Lékué fits the budget at €16.95 and takes up to 45 minutes for 24 pieces. **Préparer 18 pièces** keeps both limits and rescales the ingredients. With a previously owned eight-cavity tin, the equivalent option is 16 pieces at €0.
 

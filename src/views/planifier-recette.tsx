@@ -67,7 +67,7 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
   const openExternal = useOpenExternal();
   const { request, recipe, equipment, options, ownedOven, quantityAlternative } = plan;
   const ownsPan = request.ownedEquipment.includes("pan");
-  const missing = equipment.filter((item) => !item.owned).length;
+  const missing = equipment.filter((item) => !(item.covered ?? item.owned)).length;
   const selection = options.find((item) => item.id === plan.selectedPanId);
   const ownedPanTooSlow = (ownedOven?.timeRemainingMinutes ?? 0) < 0;
   const catalogFitsBudget = options.some((item) => item.withinBudget);
@@ -80,7 +80,7 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
 
   function toggleEquipment(id: PlanInput["ownedEquipment"][number], checked: boolean) {
     const ownedEquipment = checked
-      ? [...request.ownedEquipment, id]
+      ? [...new Set([...request.ownedEquipment, id])]
       : request.ownedEquipment.filter((item) => item !== id);
     revise({ ownedEquipment, ...(id === "pan" ? { ownedPanCapacity: undefined, selectedPanId: undefined } : {}) });
   }
@@ -178,17 +178,37 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
           <section className="equipment" aria-labelledby="equipment-title">
             <div className="section-heading">
               <h2 id="equipment-title">Votre matériel</h2>
-              <span>{missing === 0 ? "Liste complète" : `${missing} à prévoir`}</span>
+              <span>{missing === 0 ? "Matériel complet" : `${missing} à vérifier`}</span>
             </div>
             <fieldset disabled={isPending}>
               <legend>Cochez ce que vous avez déjà.</legend>
-              {equipment.map((item) => (
-                <label className="check-line" key={item.id}>
-                  <input type="checkbox" checked={item.owned}
-                    onChange={(event) => toggleEquipment(item.id, event.target.checked)} />
-                  <span>{item.label}</span>
-                  {item.owned && <small>Déjà à la maison</small>}
-                </label>
+              {equipment.map(({ id, label, owned, substitute, suggestion }) => (
+                <div className="equipment-item" key={id}>
+                  <label className="check-line">
+                    <input type="checkbox" checked={owned}
+                      onChange={(event) => toggleEquipment(id, event.target.checked)} />
+                    <span>{label}</span>
+                    {owned ? <small>Déjà à la maison</small> : substitute?.owned && <small>Substitut disponible</small>}
+                  </label>
+                  {!owned && substitute && (
+                    <div className="equipment-detail">
+                      <label className="substitute-line">
+                        <input type="checkbox" checked={substitute.owned}
+                          onChange={(event) => toggleEquipment(substitute.id, event.target.checked)} />
+                        <span>J’ai {substitute.label}</span>
+                      </label>
+                      {substitute.owned && <p>{substitute.tip}</p>}
+                    </div>
+                  )}
+                  {suggestion && (
+                    <div className="equipment-product">
+                      <button className="text-link" type="button" onClick={() => open(suggestion.url)}>
+                        {suggestion.name} ↗
+                      </button>
+                      <span>{euros(suggestion.priceCents)}</span>
+                    </div>
+                  )}
+                </div>
               ))}
               {ownsPan && (
                 <form className="capacity" key={request.ownedPanCapacity ?? 0} onSubmit={(event) => {

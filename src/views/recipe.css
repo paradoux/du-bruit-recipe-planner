@@ -106,9 +106,15 @@ h2 { font: 700 21px/1.12 Georgia, serif; letter-spacing: -.02em; }
 .ingredients li strong { text-align: right; font-weight: 600; white-space: nowrap; }
 .text-link { border: 0; padding: 4px 0; background: transparent; text-align: left; text-decoration: underline; text-underline-offset: 3px; color: #55421b; font-size: 12px; }
 .equipment legend { font-size: 12px; margin-bottom: 6px; color: var(--muted); }
-.check-line { display: flex; align-items: center; gap: 7px; padding: 7px 0; border-bottom: 1px solid #e9e4d7; font-size: 12px; cursor: pointer; }
+.equipment-item { border-bottom: 1px solid #e9e4d7; }
+.check-line { display: flex; align-items: center; gap: 7px; padding: 7px 0; font-size: 12px; cursor: pointer; }
 input[type=checkbox], input[type=radio] { accent-color: #735723; margin: 0; flex-shrink: 0; }
 .check-line small { margin-left: auto; font-size: 10px; color: #4f613c; text-align: right; }
+.equipment-detail, .equipment-product { margin-inline-start: 19px; padding-bottom: 6px; }
+.substitute-line { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--muted); }
+.equipment-detail p { margin-top: 5px; font-size: 11px; line-height: 1.4; color: var(--muted); }
+.equipment-product { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.equipment-product span { white-space: nowrap; font-size: 11px; color: var(--muted); }
 .capacity { display: flex; align-items: end; gap: 8px; margin-top: 10px; }
 .pan-section { padding: 15px 0; border-top: 1px solid var(--line); }
 .options { display: grid; gap: 8px; }

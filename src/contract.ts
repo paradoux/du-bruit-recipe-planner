@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const recipeIds = ["feta-basilic", "lemon-curd"] as const;
 export const equipmentIds = ["bowl", "whisk", "zester", "pan"] as const;
+const substituteIds = ["large-bowl", "fork", "fine-grater"] as const;
+const ownedEquipmentIds = [...equipmentIds, ...substituteIds] as const;
 export const panIds = ["patisse-12", "lekue-9"] as const;
 
 export const planInput = z.object({
@@ -11,8 +13,8 @@ export const planInput = z.object({
     .describe("Budget uniquement pour le moule en centimes d'euro. 20 € = 2000. Null si aucun budget communiqué."),
   maxBakeMinutes: z.number().int().min(1).max(600).nullable().default(null)
     .describe("Temps maximal de cuisson au four seul, en minutes, si explicitement indiqué. Null si seule l'heure de service ou la durée totale est donnée."),
-  ownedEquipment: z.array(z.enum(equipmentIds)).max(4).default([])
-    .describe("Matériel que la personne dit déjà posséder. bowl = saladier, whisk = fouet, zester = râpe, pan = moule à madeleines."),
+  ownedEquipment: z.array(z.enum(ownedEquipmentIds)).max(ownedEquipmentIds.length).default([])
+    .describe("Matériel déclaré disponible. bowl = saladier, whisk = fouet, zester = zesteur, pan = moule à madeleines, large-bowl = grand bol, fork = fourchette, fine-grater = râpe fine. Inclure seulement ce que la personne déclare avoir."),
   ownedPanCapacity: z.number().int().min(1).max(48).optional()
     .describe("Nombre d'empreintes du moule déjà possédé, si indiqué."),
   selectedPanId: z.enum(panIds).optional()
@@ -67,6 +69,18 @@ const planFields = {
     id: z.enum(equipmentIds),
     label: z.string(),
     owned: z.boolean(),
+    covered: z.boolean().describe("Le client possède l’ustensile ou un substitut adapté."),
+    substitute: z.object({
+      id: z.enum(substituteIds),
+      label: z.string(),
+      tip: z.string(),
+      owned: z.boolean(),
+    }).nullable(),
+    suggestion: z.object({
+      name: z.string(),
+      priceCents: z.number().int().nonnegative(),
+      url: z.url(),
+    }).nullable().describe("Option du catalogue si le client a besoin de s’équiper. Prix indicatif distinct du budget moule."),
   })),
   selectedPanId: selectedPan,
   batches: z.number().int().positive().nullable(),

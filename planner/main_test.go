@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"slices"
 	"testing"
 )
 
@@ -141,5 +142,61 @@ func TestOvenEstimateUsesRecipeAndRemainder(t *testing.T) {
 	}
 	if plan.Oven == nil || plan.Oven.MinMinutes != 20 || plan.Oven.MaxMinutes != 24 || plan.Oven.LastBatchPieces != 1 {
 		t.Fatalf("unexpected oven plan %+v", plan.Oven)
+	}
+}
+
+func TestEquipmentSuggestions(t *testing.T) {
+	var data catalog
+	if err := json.Unmarshal(catalogJSON, &data); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, scenario := range []struct {
+		name            string
+		recipe          string
+		owned           []string
+		wantSuggestions []string
+		wantSubstitutes []string
+	}{
+		{
+			name: "show only gear for the selected recipe", recipe: "feta-basilic",
+			wantSuggestions: []string{"bowl", "whisk"},
+		},
+		{
+			name: "count reusable items and suggest the missing zester", recipe: "lemon-curd",
+			owned: []string{"large-bowl", "fork", "pan"}, wantSuggestions: []string{"zester"},
+			wantSubstitutes: []string{"large-bowl", "fork"},
+		},
+		{
+			name: "all items already covered", recipe: "lemon-curd",
+			owned: []string{"bowl", "whisk", "fine-grater", "pan"}, wantSubstitutes: []string{"fine-grater"},
+		},
+	} {
+		t.Run(scenario.name, func(t *testing.T) {
+			plan, err := makePlan(data, planRequest{
+				RecipeID: scenario.recipe, Quantity: 12, OwnedEquipment: scenario.owned,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var suggestions, substitutes []string
+			for _, item := range plan.Equipment {
+				if item.Suggestion != nil {
+					suggestions = append(suggestions, item.ID)
+					if item.Covered || item.Suggestion.PriceCents <= 0 || item.Suggestion.URL == "" {
+						t.Errorf("unexpected suggestion for %s: %+v", item.ID, item)
+					}
+				}
+				if item.Substitute != nil && item.Substitute.Owned {
+					substitutes = append(substitutes, item.Substitute.ID)
+					if !item.Covered || item.Substitute.Tip == "" {
+						t.Errorf("unexpected substitute for %s: %+v", item.ID, item)
+					}
+				}
+			}
+			if !slices.Equal(suggestions, scenario.wantSuggestions) || !slices.Equal(substitutes, scenario.wantSubstitutes) {
+				t.Errorf("got suggestions %v and substitutes %v", suggestions, substitutes)
+			}
+		})
 	}
 }

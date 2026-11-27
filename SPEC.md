@@ -8,14 +8,14 @@ Un client sait ce qu’il veut cuisiner. Il lui reste à adapter la recette, à 
 
 - **Préparer la recette.** À partir d’une demande en français, afficher les ingrédients pour le nombre de pièces souhaité et le matériel à prévoir. Le client peut modifier la recette, la quantité et le budget dans la fiche.
 - **Choisir un moule.** Comparer les modèles par prix, capacité, nombre de fournées et temps de cuisson estimé. Signaler les écarts par rapport au budget et au temps disponible au four.
-- **Utiliser son propre matériel.** Calculer les fournées avec le moule que le client possède. Si le temps est trop court, proposer une quantité réalisable et ajuster les ingrédients en un clic.
+- **Utiliser son propre matériel.** Reconnaître un ustensile ou un substitut déclaré et suggérer un produit du catalogue pour chaque ustensile restant à vérifier. Calculer les fournées avec le moule du client et proposer une quantité réalisable si le temps est trop court.
 - **Retrouver le produit.** Ouvrir sa fiche sur le site de Du Bruit dans la Cuisine pour consulter le prix et la disponibilité à jour.
 
 ## Jalons et livrables
 
 | Jalon | Livrable | Calendrier indicatif |
 | --- | --- | --- |
-| **1. Prototype** | Fiche interactive avec deux recettes de madeleines et deux moules du catalogue public. Mise à disposition dans le Playground Alpic, code avec guide de démarrage et courte vidéo de démonstration. | Une demi-journée |
+| **1. Prototype** | Fiche interactive avec deux recettes, deux moules et trois ustensiles du catalogue. Démo dans le Playground Alpic, code avec guide de démarrage et courte vidéo. | Une demi-journée |
 | **2. Pilote** | Recommandations validées avec l’équipe e-commerce, catalogue marchand connecté en lecture et premiers essais sur une famille de recettes supplémentaire. | Une semaine après validation du prototype et accès au catalogue |
 | **3. Bilan du pilote** | Synthèse des essais, des retours clients et des clics vers les fiches produit. Décision sur les prochaines familles de recettes à couvrir. | Après deux semaines d’essai |
 
@@ -31,5 +31,6 @@ Dans le Playground Alpic, lancer le premier scénario dans une nouvelle conversa
 | Sélectionner le Lékué, puis indiquer un moule déjà possédé de 8 empreintes. | La sélection affiche trois fournées. Avec le moule déjà disponible, la fiche conserve trois fournées et affiche 0 € de dépense pour le moule. |
 | Avec 24 madeleines, un budget de 18 € et 30 min au four, décocher le moule déjà possédé. | Aucun modèle ne satisfait les deux limites pour 24 pièces. Passer à 18 pièces permet deux fournées avec le Lékué à 16,95 €. |
 | Choisir les madeleines au lemon curd, puis remettre le budget à 20 € et ouvrir le moule retenu. | La recette change en conservant la quantité et le matériel déclaré. Le lien ouvre la fiche du moule sélectionné. |
+| Demander des madeleines au lemon curd avec un grand bol, une fourchette et un moule. | La fiche compte les deux substituts déclarés et suggère un zesteur. Cocher une râpe fine existante retire la suggestion. |
 
 [Essayer le prototype dans le Playground Alpic](https://du-bruit-recipe-plan-9e77d48a.alpic.live/try)

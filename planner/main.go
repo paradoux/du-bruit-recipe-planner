@@ -43,8 +43,9 @@ type pan struct {
 }
 
 type catalog struct {
-	Recipes []recipe `json:"recipes"`
-	Pans    []pan    `json:"pans"`
+	Recipes   []recipe                 `json:"recipes"`
+	Pans      []pan                    `json:"pans"`
+	Equipment map[string]equipmentRule `json:"equipment"`
 }
 
 type planRequest struct {
@@ -83,10 +84,36 @@ type quantityAlternative struct {
 	PanID    string `json:"panId"`
 }
 
-type equipmentItem struct {
+type equipmentSubstitute struct {
 	ID    string `json:"id"`
 	Label string `json:"label"`
-	Owned bool   `json:"owned"`
+	Tip   string `json:"tip"`
+}
+
+type equipmentProduct struct {
+	Name       string `json:"name"`
+	PriceCents int    `json:"priceCents"`
+	URL        string `json:"url"`
+}
+
+type equipmentRule struct {
+	Label      string               `json:"label"`
+	Substitute *equipmentSubstitute `json:"substitute"`
+	Product    *equipmentProduct    `json:"product"`
+}
+
+type substituteStatus struct {
+	equipmentSubstitute
+	Owned bool `json:"owned"`
+}
+
+type equipmentItem struct {
+	ID         string            `json:"id"`
+	Label      string            `json:"label"`
+	Owned      bool              `json:"owned"`
+	Covered    bool              `json:"covered"`
+	Substitute *substituteStatus `json:"substitute"`
+	Suggestion *equipmentProduct `json:"suggestion"`
 }
 
 type recipePlan struct {
@@ -100,10 +127,6 @@ type recipePlan struct {
 	Oven                *ovenPlan            `json:"oven"`
 	OwnedOven           *ovenPlan            `json:"ownedOven"`
 	QuantityAlternative *quantityAlternative `json:"quantityAlternative"`
-}
-
-var equipmentLabels = map[string]string{
-	"bowl": "Saladier", "whisk": "Fouet", "zester": "Râpe à zeste", "pan": "Moule à madeleines",
 }
 
 func makePlan(data catalog, request planRequest) (recipePlan, error) {
@@ -137,9 +160,11 @@ func makePlan(data catalog, request planRequest) (recipePlan, error) {
 	}
 	plan := recipePlan{Request: request, Recipe: selectedRecipe}
 	for _, id := range selectedRecipe.Equipment {
-		plan.Equipment = append(plan.Equipment, equipmentItem{
-			ID: id, Label: equipmentLabels[id], Owned: slices.Contains(request.OwnedEquipment, id),
-		})
+		rule, ok := data.Equipment[id]
+		if !ok {
+			return recipePlan{}, fmt.Errorf("matériel inconnu dans le catalogue : %s", id)
+		}
+		plan.Equipment = append(plan.Equipment, planEquipment(id, rule, request.OwnedEquipment))
 	}
 	for _, item := range data.Pans {
 		batches := batchCount(request.Quantity, item.Capacity)
@@ -210,6 +235,20 @@ func makePlan(data catalog, request planRequest) (recipePlan, error) {
 		plan.Oven = &selection.Oven
 	}
 	return plan, nil
+}
+
+func planEquipment(id string, rule equipmentRule, ownedEquipment []string) equipmentItem {
+	owned := slices.Contains(ownedEquipment, id)
+	item := equipmentItem{ID: id, Label: rule.Label, Owned: owned, Covered: owned}
+	if rule.Substitute != nil {
+		substituteOwned := slices.Contains(ownedEquipment, rule.Substitute.ID)
+		item.Substitute = &substituteStatus{equipmentSubstitute: *rule.Substitute, Owned: substituteOwned}
+		item.Covered = owned || substituteOwned
+	}
+	if !item.Covered {
+		item.Suggestion = rule.Product
+	}
+	return item
 }
 
 func betterPan(candidate, current panOption, preferLowerPrice bool) bool {
