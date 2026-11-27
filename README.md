@@ -11,7 +11,9 @@ In the Playground, select **24 madeleines pour l’apéro** to start the walkthr
 
 ## Run locally
 
-Prerequisites are Node.js 24, npm, and Go 1.25 or later. Run these commands in the repository root.
+Prerequisites are Node.js 24, npm, and Go 1.25 or later. Run the commands from the repository root.
+
+If you use nvm, run `nvm use` to select Node.js 24 from `.nvmrc`. If nvm reports that the version is missing, run `nvm install`, then `nvm use`. With any Node.js installer, confirm that `node -v` shows `v24.x` before installing dependencies.
 
 ```sh
 npm ci
