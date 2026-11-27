@@ -115,27 +115,29 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
       <div className="body" aria-busy={isPending}>
         <fieldset className="controls" disabled={isPending}>
           <legend className="sr-only">Paramètres de la recette</legend>
-          <label className="field recipe-field">
-            <span>Recette</span>
-            <select value={request.recipeId}
-              onChange={(event) => revise({ recipeId: event.target.value as PlanInput["recipeId"] })}>
-              <option value="feta-basilic">Feta & basilic</option>
-              <option value="lemon-curd">Lemon curd</option>
-            </select>
-          </label>
-          <form key={`${request.quantity}-${request.budgetCents}`} onSubmit={changeConstraints}>
-            <label className="field">
-              <span>Quantité</span>
-              <input name="quantity" type="number" min={1} max={120} step={1}
-                defaultValue={request.quantity} required />
-            </label>
-            <label className="field">
-              <span>Budget moule (€)</span>
-              <input name="budget" type="number" min={0} max={1_000} step={0.01}
-                defaultValue={request.budgetCents === null ? "" : request.budgetCents / 100} placeholder="Libre" />
-            </label>
-            <button className="button update" type="submit">Actualiser</button>
-          </form>
+          <div className="control-grid">
+            <div className="field">
+              <label htmlFor="recipe-choice">Recette</label>
+              <select id="recipe-choice" value={request.recipeId}
+                onChange={(event) => revise({ recipeId: event.target.value as PlanInput["recipeId"] })}>
+                <option value="feta-basilic">Feta & basilic</option>
+                <option value="lemon-curd">Lemon curd</option>
+              </select>
+            </div>
+            <form key={`${request.quantity}-${request.budgetCents}`} onSubmit={changeConstraints}>
+              <label className="field">
+                <span>Quantité</span>
+                <input name="quantity" type="number" min={1} max={120} step={1}
+                  defaultValue={request.quantity} required />
+              </label>
+              <label className="field">
+                <span>Budget moule (€)</span>
+                <input name="budget" type="number" min={0} max={1_000} step={0.01}
+                  defaultValue={request.budgetCents === null ? "" : request.budgetCents / 100} placeholder="Libre" />
+              </label>
+              <button className="button update" type="submit">Actualiser</button>
+            </form>
+          </div>
         </fieldset>
 
         <div className="feedback" aria-live="polite">
@@ -230,6 +232,13 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
               <div>
                 <span className="handoff-label">Moule sélectionné</span>
                 <strong>{selection.brand} · {batches(selection.batches)}</strong>
+                {selection.budgetRemainingCents !== null && (
+                  <span className="budget-difference">
+                    {selection.budgetRemainingCents >= 0
+                      ? `${euros(selection.budgetRemainingCents)} de marge`
+                      : `${euros(-selection.budgetRemainingCents)} au-dessus du budget`}
+                  </span>
+                )}
               </div>
               <button className="button primary" onClick={() => open(selection.url)} disabled={isPending}>
                 Voir le moule ↗

@@ -42,6 +42,8 @@ const pan = z.object({
   imageUrl: z.url(),
   batches: z.number().int().positive(),
   withinBudget: z.boolean(),
+  budgetRemainingCents: z.number().int().nullable()
+    .describe("Budget restant en centimes après achat, négatif si dépassement. Par exemple 5 = 0,05 €."),
 });
 
 const planFields = {

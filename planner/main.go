@@ -56,8 +56,9 @@ type planRequest struct {
 
 type panOption struct {
 	pan
-	Batches      int  `json:"batches"`
-	WithinBudget bool `json:"withinBudget"`
+	Batches              int  `json:"batches"`
+	WithinBudget         bool `json:"withinBudget"`
+	BudgetRemainingCents *int `json:"budgetRemainingCents"`
 }
 
 type equipmentItem struct {
@@ -113,11 +114,13 @@ func makePlan(data catalog, request planRequest) (recipePlan, error) {
 		})
 	}
 	for _, item := range data.Pans {
-		plan.Options = append(plan.Options, panOption{
-			pan:          item,
-			Batches:      batchCount(request.Quantity, item.Capacity),
-			WithinBudget: request.BudgetCents == nil || item.PriceCents <= *request.BudgetCents,
-		})
+		option := panOption{pan: item, Batches: batchCount(request.Quantity, item.Capacity), WithinBudget: true}
+		if request.BudgetCents != nil {
+			remaining := *request.BudgetCents - item.PriceCents
+			option.WithinBudget = remaining >= 0
+			option.BudgetRemainingCents = &remaining
+		}
+		plan.Options = append(plan.Options, option)
 	}
 
 	if ownsPan {

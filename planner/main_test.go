@@ -39,6 +39,12 @@ func TestPlanMadeleines(t *testing.T) {
 			if amount := plan.Recipe.Ingredients[0].Amount; amount != 4 {
 				t.Errorf("got %v eggs, want 4", amount)
 			}
+			for _, option := range plan.Options {
+				wantRemaining := scenario.budget - option.PriceCents
+				if option.BudgetRemainingCents == nil || *option.BudgetRemainingCents != wantRemaining {
+					t.Errorf("expected %d cents remaining for %s", wantRemaining, option.ID)
+				}
+			}
 			if plan.SelectedPanID != scenario.wantPan {
 				t.Errorf("got pan %q, want %q", plan.SelectedPanID, scenario.wantPan)
 			}
