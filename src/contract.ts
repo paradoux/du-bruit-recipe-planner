@@ -9,6 +9,8 @@ export const planInput = z.object({
   quantity: z.number().int().min(1).max(120).describe("Nombre de madeleines souhaitées. Utiliser 12 si non précisé."),
   budgetCents: z.number().int().min(0).max(100_000).nullable().default(null)
     .describe("Budget uniquement pour le moule en centimes d'euro. 20 € = 2000. Null si aucun budget communiqué."),
+  maxBakeMinutes: z.number().int().min(1).max(600).nullable().default(null)
+    .describe("Temps maximal de cuisson au four seul, en minutes, si explicitement indiqué. Null si seule l'heure de service ou la durée totale est donnée."),
   ownedEquipment: z.array(z.enum(equipmentIds)).max(4).default([])
     .describe("Matériel que la personne dit déjà posséder. bowl = saladier, whisk = fouet, zester = râpe, pan = moule à madeleines."),
   ownedPanCapacity: z.number().int().min(1).max(48).optional()
@@ -31,6 +33,18 @@ const recipe = z.object({
   })),
 });
 
+const ovenPlan = z.object({
+  batches: z.number().int().positive(),
+  minMinutes: z.number().int().positive(),
+  maxMinutes: z.number().int().positive(),
+  lastBatchPieces: z.number().int().positive(),
+  timeRemainingMinutes: z.number().int().nullable()
+    .describe("Marge en minutes calculée au temps haut de la recette. Une valeur négative indique le dépassement."),
+  maxPiecesWithinTime: z.number().int().nonnegative().nullable(),
+});
+
+const selectedPan = z.union([z.enum(panIds), z.literal("")]);
+
 const pan = z.object({
   id: z.enum(panIds),
   brand: z.string(),
@@ -44,6 +58,7 @@ const pan = z.object({
   withinBudget: z.boolean(),
   budgetRemainingCents: z.number().int().nullable()
     .describe("Budget restant en centimes après achat, négatif si dépassement. Par exemple 5 = 0,05 €."),
+  oven: ovenPlan,
 });
 
 const planFields = {
@@ -53,9 +68,15 @@ const planFields = {
     label: z.string(),
     owned: z.boolean(),
   })),
-  selectedPanId: z.union([z.enum(panIds), z.literal("")]),
+  selectedPanId: selectedPan,
   batches: z.number().int().positive().nullable(),
   panCostCents: z.number().int().nonnegative().nullable(),
+  oven: ovenPlan.nullable(),
+  ownedOven: ovenPlan.nullable(),
+  quantityAlternative: z.object({
+    quantity: z.number().int().positive(),
+    panId: selectedPan.describe("Chaîne vide si la solution utilise le moule déjà possédé."),
+  }).nullable(),
 };
 
 export const plannerResult = z.object({

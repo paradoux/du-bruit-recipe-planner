@@ -7,8 +7,8 @@ Un client sait ce qu’il veut cuisiner. Il lui reste à adapter la recette, à 
 ## Ce que le prototype doit permettre
 
 - **Préparer la recette.** À partir d’une demande en français, afficher les ingrédients pour le nombre de pièces souhaité et le matériel à prévoir. Le client peut modifier la recette, la quantité et le budget dans la fiche.
-- **Choisir un moule.** Comparer les modèles par capacité, matière, prix indicatif et nombre de fournées. Indiquer le montant restant ou le dépassement du budget consacré au moule.
-- **Utiliser son propre matériel.** Cocher le matériel déjà disponible et, si le client possède un moule, calculer les fournées à partir du nombre d’empreintes qu’il indique.
+- **Choisir un moule.** Comparer les modèles par prix, capacité, nombre de fournées et temps de cuisson estimé. Signaler les écarts par rapport au budget et au temps disponible au four.
+- **Utiliser son propre matériel.** Calculer les fournées avec le moule que le client possède. Si le temps est trop court, proposer une quantité réalisable et ajuster les ingrédients en un clic.
 - **Retrouver le produit.** Ouvrir sa fiche sur le site de Du Bruit dans la Cuisine pour consulter le prix et la disponibilité à jour.
 
 ## Jalons et livrables
@@ -29,7 +29,7 @@ Dans le Playground Alpic, lancer le premier scénario dans une nouvelle conversa
 | --- | --- |
 | Demander 24 madeleines salées, avec un saladier, un fouet et 20 € pour le moule. | La recette est doublée. Le moule Patisse à 19,95 € donne deux fournées et laisse 0,05 €. Le moule Lékué donne trois fournées. |
 | Sélectionner le Lékué, puis indiquer un moule déjà possédé de 8 empreintes. | La sélection affiche trois fournées. Avec le moule déjà disponible, la fiche conserve trois fournées et affiche 0 € de dépense pour le moule. |
-| Décocher le moule déjà possédé et abaisser le budget à 10 €. | Les deux modèles sont signalés hors budget. La recette reste consultable. |
+| Avec 24 madeleines, un budget de 18 € et 30 min au four, décocher le moule déjà possédé. | Aucun modèle ne satisfait les deux limites pour 24 pièces. Passer à 18 pièces permet deux fournées avec le Lékué à 16,95 €. |
 | Choisir les madeleines au lemon curd, puis remettre le budget à 20 € et ouvrir le moule retenu. | La recette change en conservant la quantité et le matériel déclaré. Le lien ouvre la fiche du moule sélectionné. |
 
 [Essayer le prototype dans le Playground Alpic](https://du-bruit-recipe-plan-9e77d48a.alpic.live/try)

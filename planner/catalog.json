@@ -6,6 +6,8 @@
       "description": "Des bouchées salées et moelleuses, à servir à l’apéritif.",
       "yield": 12,
       "duration": "30 min",
+      "bakeMin": 12,
+      "bakeMax": 15,
       "url": "https://www.dubruitdanslacuisine.fr/blogs/recettes/madeleines-salees-feta-basilic",
       "imageUrl": "https://www.dubruitdanslacuisine.fr/cdn/shop/articles/73b4e8af-776b-450e-8212-49d90231fe77.png?v=1791370285&width=900",
       "ingredients": [
@@ -29,6 +31,8 @@
       "description": "Des madeleines au citron, à servir avec une boule de glace vanille.",
       "yield": 12,
       "duration": "Env. 1 h",
+      "bakeMin": 10,
+      "bakeMax": 12,
       "url": "https://www.dubruitdanslacuisine.fr/blogs/recettes/madeleines-lemon-curd",
       "imageUrl": "https://www.dubruitdanslacuisine.fr/cdn/shop/articles/ChatGPT_Image_21_juil._2026_10_50_26_663680e1-7a24-4637-a876-5878385a1914.png?v=1784624080&width=900",
       "ingredients": [

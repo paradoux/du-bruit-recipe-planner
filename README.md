@@ -1,13 +1,13 @@
 # Du Bruit dans la Cuisine | Recipe planner
 
-An MCP App proof of concept for shoppers who want to adapt a recipe and decide which bakeware they need. The French-language widget compares two madeleine tins by price and batch count, and accounts for equipment the shopper already owns.
+An MCP App proof of concept for shoppers who want to adapt a recipe and decide which bakeware they need. The French-language widget compares tins by price and oven time, including the tin the shopper already owns. When the requested quantity is too large for the available oven time, it can suggest a smaller plan that respects the budget.
 
 - [Customer scope of work](SPEC.md)
 - [Alpic Playground](https://du-bruit-recipe-plan-9e77d48a.alpic.live/try)
 - [Hosted MCP endpoint](https://du-bruit-recipe-plan-9e77d48a.alpic.live/mcp)
-- [Customer demo video](https://github.com/paradoux/du-bruit-recipe-planner/releases/tag/v1.0.0)
+- [Customer demo video](https://github.com/paradoux/du-bruit-recipe-planner/releases/tag/v1.1.0)
 
-In the Playground, select **24 madeleines pour l’apéro** to start the walkthrough.
+In the Playground, select **24 madeleines en 30 min au four** to try the time and budget walkthrough.
 
 ## Run locally
 
@@ -35,6 +35,10 @@ For a reproducible test, invoke the tool with:
 
 The initial plan selects the 12-cavity Patisse tin for two batches. Select the Lékué tin for three batches, then mark the tin as already owned and enter eight cavities to calculate three batches with a €0 tin cost.
 
+For a tighter scenario, add `"maxBakeMinutes": 30` and set `budgetCents` to `1800`. The Patisse fits the oven time at €19.95. The Lékué fits the budget at €16.95 and takes up to 45 minutes for 24 pieces. **Préparer 18 pièces** keeps both limits and rescales the ingredients. With a previously owned eight-cavity tin, the equivalent option is 16 pieces at €0.
+
+Oven estimates use the recipe’s baking range for successive batches in a preheated oven. Allow separate time for preparation, handling and cooling.
+
 ## Check and build
 
 ```sh
@@ -47,7 +51,7 @@ Use a separate terminal or stop the dev server before starting the production bu
 
 ## How it works
 
-- `planner/` contains the Go planner and embedded catalog snapshot. The planner scales ingredients, compares equipment against the budget, and calculates whole batches.
+- `planner/` contains the Go planner and embedded catalog snapshot. The planner scales ingredients, checks budget and oven time, and calculates the largest smaller batch plan that fits.
 - `src/server.ts` exposes the Go planner as a read-only Skybridge tool. The React view calls that same tool after each change.
 - Each request runs a short-lived native Go binary with a five-second deadline. On Alpic, the build script installs a pinned, checksum-verified Go toolchain if needed. Go is needed for builds only.
 

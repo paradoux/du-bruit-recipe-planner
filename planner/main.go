@@ -23,6 +23,8 @@ type recipe struct {
 	Description string       `json:"description"`
 	Yield       int          `json:"yield"`
 	Duration    string       `json:"duration"`
+	BakeMin     int          `json:"bakeMin"`
+	BakeMax     int          `json:"bakeMax"`
 	URL         string       `json:"url"`
 	ImageURL    string       `json:"imageUrl"`
 	Ingredients []ingredient `json:"ingredients"`
@@ -49,6 +51,7 @@ type planRequest struct {
 	RecipeID         string   `json:"recipeId"`
 	Quantity         int      `json:"quantity"`
 	BudgetCents      *int     `json:"budgetCents"`
+	MaxBakeMinutes   *int     `json:"maxBakeMinutes"`
 	OwnedEquipment   []string `json:"ownedEquipment"`
 	OwnedPanCapacity int      `json:"ownedPanCapacity,omitempty"`
 	SelectedPanID    string   `json:"selectedPanId,omitempty"`
@@ -56,9 +59,28 @@ type planRequest struct {
 
 type panOption struct {
 	pan
+	Batches              int      `json:"batches"`
+	WithinBudget         bool     `json:"withinBudget"`
+	BudgetRemainingCents *int     `json:"budgetRemainingCents"`
+	Oven                 ovenPlan `json:"oven"`
+}
+
+type ovenPlan struct {
 	Batches              int  `json:"batches"`
-	WithinBudget         bool `json:"withinBudget"`
-	BudgetRemainingCents *int `json:"budgetRemainingCents"`
+	MinMinutes           int  `json:"minMinutes"`
+	MaxMinutes           int  `json:"maxMinutes"`
+	LastBatchPieces      int  `json:"lastBatchPieces"`
+	TimeRemainingMinutes *int `json:"timeRemainingMinutes"`
+	MaxPiecesWithinTime  *int `json:"maxPiecesWithinTime"`
+}
+
+func (oven ovenPlan) fits() bool {
+	return oven.TimeRemainingMinutes == nil || *oven.TimeRemainingMinutes >= 0
+}
+
+type quantityAlternative struct {
+	Quantity int    `json:"quantity"`
+	PanID    string `json:"panId"`
 }
 
 type equipmentItem struct {
@@ -68,13 +90,16 @@ type equipmentItem struct {
 }
 
 type recipePlan struct {
-	Request       planRequest     `json:"request"`
-	Recipe        recipe          `json:"recipe"`
-	Equipment     []equipmentItem `json:"equipment"`
-	Options       []panOption     `json:"options"`
-	SelectedPanID string          `json:"selectedPanId"`
-	Batches       *int            `json:"batches"`
-	PanCostCents  *int            `json:"panCostCents"`
+	Request             planRequest          `json:"request"`
+	Recipe              recipe               `json:"recipe"`
+	Equipment           []equipmentItem      `json:"equipment"`
+	Options             []panOption          `json:"options"`
+	SelectedPanID       string               `json:"selectedPanId"`
+	Batches             *int                 `json:"batches"`
+	PanCostCents        *int                 `json:"panCostCents"`
+	Oven                *ovenPlan            `json:"oven"`
+	OwnedOven           *ovenPlan            `json:"ownedOven"`
+	QuantityAlternative *quantityAlternative `json:"quantityAlternative"`
 }
 
 var equipmentLabels = map[string]string{
@@ -90,6 +115,9 @@ func makePlan(data catalog, request planRequest) (recipePlan, error) {
 	}
 	if request.BudgetCents != nil && (*request.BudgetCents < 0 || *request.BudgetCents > 100_000) {
 		return recipePlan{}, fmt.Errorf("budget hors périmètre")
+	}
+	if request.MaxBakeMinutes != nil && (*request.MaxBakeMinutes < 1 || *request.MaxBakeMinutes > 600) {
+		return recipePlan{}, fmt.Errorf("temps de cuisson hors périmètre")
 	}
 	if request.OwnedPanCapacity < 0 || request.OwnedPanCapacity > 48 {
 		return recipePlan{}, fmt.Errorf("capacité du moule hors périmètre")
@@ -114,7 +142,11 @@ func makePlan(data catalog, request planRequest) (recipePlan, error) {
 		})
 	}
 	for _, item := range data.Pans {
-		option := panOption{pan: item, Batches: batchCount(request.Quantity, item.Capacity), WithinBudget: true}
+		batches := batchCount(request.Quantity, item.Capacity)
+		option := panOption{
+			pan: item, Batches: batches, WithinBudget: true,
+			Oven: estimateOven(selectedRecipe, request, item.Capacity, batches),
+		}
 		if request.BudgetCents != nil {
 			remaining := *request.BudgetCents - item.PriceCents
 			option.WithinBudget = remaining >= 0
@@ -126,32 +158,64 @@ func makePlan(data catalog, request planRequest) (recipePlan, error) {
 	if ownsPan {
 		zero := 0
 		plan.PanCostCents = &zero
-		if request.OwnedPanCapacity > 0 {
-			batches := batchCount(request.Quantity, request.OwnedPanCapacity)
-			plan.Batches = &batches
+		if request.OwnedPanCapacity == 0 {
+			return plan, nil
 		}
-		return plan, nil
+		batches := batchCount(request.Quantity, request.OwnedPanCapacity)
+		ownedOven := estimateOven(selectedRecipe, request, request.OwnedPanCapacity, batches)
+		plan.Batches = &batches
+		plan.Oven = &ownedOven
+		plan.OwnedOven = &ownedOven
+		if ownedOven.fits() {
+			return plan, nil
+		}
+		if quantity := *ownedOven.MaxPiecesWithinTime; quantity > 0 {
+			plan.QuantityAlternative = &quantityAlternative{Quantity: quantity}
+		}
 	}
 
-	var selection *panOption
-	for _, option := range plan.Options {
+	var selection, recommendation, smallerPlan *panOption
+	for index := range plan.Options {
+		option := &plan.Options[index]
 		if option.ID == request.SelectedPanID {
-			selection = &option
-			break
+			selection = option
 		}
-		if option.WithinBudget && (selection == nil || betterPan(option, *selection)) {
-			selection = &option
+		if !option.WithinBudget {
+			continue
+		}
+		if option.Oven.fits() {
+			if recommendation == nil || betterPan(*option, *recommendation, request.MaxBakeMinutes != nil) {
+				recommendation = option
+			}
+			continue
+		}
+		capacity := *option.Oven.MaxPiecesWithinTime
+		if capacity > 0 && (smallerPlan == nil || capacity > *smallerPlan.Oven.MaxPiecesWithinTime ||
+			(capacity == *smallerPlan.Oven.MaxPiecesWithinTime && option.PriceCents < smallerPlan.PriceCents)) {
+			smallerPlan = option
+		}
+	}
+	if !ownsPan && selection == nil {
+		selection = recommendation
+	}
+	if plan.QuantityAlternative == nil && recommendation == nil && smallerPlan != nil {
+		plan.QuantityAlternative = &quantityAlternative{
+			Quantity: *smallerPlan.Oven.MaxPiecesWithinTime, PanID: smallerPlan.ID,
 		}
 	}
 	if selection != nil {
 		plan.SelectedPanID = selection.ID
 		plan.Batches = &selection.Batches
 		plan.PanCostCents = &selection.PriceCents
+		plan.Oven = &selection.Oven
 	}
 	return plan, nil
 }
 
-func betterPan(candidate, current panOption) bool {
+func betterPan(candidate, current panOption, preferLowerPrice bool) bool {
+	if preferLowerPrice && candidate.PriceCents != current.PriceCents {
+		return candidate.PriceCents < current.PriceCents
+	}
 	if candidate.Batches != current.Batches {
 		return candidate.Batches < current.Batches
 	}
@@ -160,6 +224,22 @@ func betterPan(candidate, current panOption) bool {
 
 func batchCount(quantity, capacity int) int {
 	return (quantity + capacity - 1) / capacity
+}
+
+func estimateOven(recipe recipe, request planRequest, capacity, batches int) ovenPlan {
+	oven := ovenPlan{
+		Batches:         batches,
+		MinMinutes:      recipe.BakeMin * batches,
+		MaxMinutes:      recipe.BakeMax * batches,
+		LastBatchPieces: request.Quantity - (batches-1)*capacity,
+	}
+	if request.MaxBakeMinutes != nil {
+		remaining := *request.MaxBakeMinutes - oven.MaxMinutes
+		oven.TimeRemainingMinutes = &remaining
+		pieces := (*request.MaxBakeMinutes / recipe.BakeMax) * capacity
+		oven.MaxPiecesWithinTime = &pieces
+	}
+	return oven
 }
 
 func main() {

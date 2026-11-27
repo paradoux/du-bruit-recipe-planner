@@ -17,11 +17,11 @@ async function planRecipe(input: PlanInput) {
 
 export const app = new Skybridge({
   name: "du-bruit-recipe-planner",
-  version: "1.0.0",
+  version: "1.1.0",
   handler: (server) => server.registerTool(
     {
       name: "planifier-recette",
-      description: "Prépare une fiche interactive Du Bruit dans la Cuisine pour des madeleines salées (feta et basilic) ou sucrées (lemon curd). Utiliser pour ajuster une recette, comparer des moules, calculer les fournées ou tenir compte du budget en euros et du matériel déjà possédé. Préserver les contraintes connues lors d'une nouvelle demande. Les prix sont indicatifs. Après l’appel, répondre en une phrase en français en renvoyant à la fiche interactive. Si un montant est demandé, recopier le résultat calculé et convertir les centimes en euros sans refaire le calcul. Aucun achat ni vérification de stock.",
+      description: "Prépare une fiche interactive Du Bruit dans la Cuisine pour des madeleines salées (feta et basilic) ou sucrées (lemon curd). Utiliser pour adapter une recette et comparer le budget, les fournées et le temps au four. Préserver les contraintes connues lors d'une nouvelle demande. Si la personne donne la capacité d'un moule qu'elle possède, inclure pan dans ownedEquipment. Le temps au four est estimé, pour des fournées successives dans un four préchauffé. Après l’appel, répondre brièvement en français en renvoyant à la fiche. Recopier les résultats calculés et convertir les centimes en euros. Aucun achat ni vérification de stock.",
       inputSchema: planInput.shape,
       outputSchema: resultSchema.shape,
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false, idempotentHint: true },
