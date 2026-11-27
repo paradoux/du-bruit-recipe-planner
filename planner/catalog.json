@@ -1,0 +1,70 @@
+{
+  "recipes": [
+    {
+      "id": "feta-basilic",
+      "title": "Madeleines feta & basilic",
+      "description": "Des bouchées salées et moelleuses, à servir à l’apéritif.",
+      "yield": 12,
+      "duration": "30 min",
+      "url": "https://www.dubruitdanslacuisine.fr/blogs/recettes/madeleines-salees-feta-basilic",
+      "imageUrl": "https://www.dubruitdanslacuisine.fr/cdn/shop/articles/73b4e8af-776b-450e-8212-49d90231fe77.png?v=1791370285&width=900",
+      "ingredients": [
+        {"name": "Œufs", "amount": 2},
+        {"name": "Farine", "amount": 100, "unit": "g"},
+        {"name": "Levure chimique", "amount": 0.5, "unit": "sachet"},
+        {"name": "Lait", "amount": 5, "unit": "cl"},
+        {"name": "Huile d’olive", "amount": 5, "unit": "cl"},
+        {"name": "Feta", "amount": 100, "unit": "g"},
+        {"name": "Basilic frais", "amount": 1, "unit": "bouquet(s)"},
+        {"name": "Sel et poivre"},
+        {"name": "Yaourt grec (sauce)", "amount": 150, "unit": "g"},
+        {"name": "Basilic (sauce)"},
+        {"name": "Jus de citron (sauce)"}
+      ],
+      "equipment": ["bowl", "whisk", "pan"]
+    },
+    {
+      "id": "lemon-curd",
+      "title": "Madeleines au lemon curd",
+      "description": "Des madeleines au citron, à servir avec une boule de glace vanille.",
+      "yield": 12,
+      "duration": "Env. 1 h",
+      "url": "https://www.dubruitdanslacuisine.fr/blogs/recettes/madeleines-lemon-curd",
+      "imageUrl": "https://www.dubruitdanslacuisine.fr/cdn/shop/articles/ChatGPT_Image_21_juil._2026_10_50_26_663680e1-7a24-4637-a876-5878385a1914.png?v=1784624080&width=900",
+      "ingredients": [
+        {"name": "Œufs", "amount": 2},
+        {"name": "Sucre", "amount": 100, "unit": "g"},
+        {"name": "Farine", "amount": 100, "unit": "g"},
+        {"name": "Beurre fondu", "amount": 80, "unit": "g"},
+        {"name": "Poudre d’amande", "amount": 20, "unit": "g"},
+        {"name": "Levure chimique", "amount": 1, "unit": "c. à café"},
+        {"name": "Zeste de citron", "amount": 1},
+        {"name": "Lemon curd", "amount": 6, "unit": "c. à café"},
+        {"name": "Glace vanille"}
+      ],
+      "equipment": ["bowl", "whisk", "zester", "pan"]
+    }
+  ],
+  "pans": [
+    {
+      "id": "patisse-12",
+      "brand": "Patisse",
+      "name": "Moule à madeleines",
+      "material": "Acier revêtu",
+      "capacity": 12,
+      "priceCents": 1995,
+      "url": "https://www.dubruitdanslacuisine.fr/products/moule-acier-revetu-12-madeleines",
+      "imageUrl": "https://www.dubruitdanslacuisine.fr/cdn/shop/files/12-moules-a-madeleines-patisse_1.jpg?v=1726011492&width=350"
+    },
+    {
+      "id": "lekue-9",
+      "brand": "Lékué",
+      "name": "Moule à madeleines",
+      "material": "Silicone",
+      "capacity": 9,
+      "priceCents": 1695,
+      "url": "https://www.dubruitdanslacuisine.fr/products/moule-en-silicone-antiadhesif-pour-9-madeleines-noir-lekue",
+      "imageUrl": "https://www.dubruitdanslacuisine.fr/cdn/shop/files/dWk6vMDXl7B-AuyIT73XMSajmEi2RbsoCkAYeUCPrSk.jpg?v=1783077150&width=350"
+    }
+  ]
+}

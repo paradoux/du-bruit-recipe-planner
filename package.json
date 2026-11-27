@@ -1,0 +1,36 @@
+{
+  "name": "du-bruit-recipe-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Skybridge MCP App for planning a recipe and choosing equipment.",
+  "type": "module",
+  "scripts": {
+    "build:go": "mkdir -p dist && CGO_ENABLED=0 go build -trimpath -o dist/recipe-planner ./planner",
+    "dev": "npm run build:go && skybridge dev",
+    "build": "skybridge build && npm run build:go",
+    "start": "skybridge start",
+    "check": "tsc --noEmit && go test ./...",
+    "deploy": "alpic deploy"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "skybridge": "2.1.2",
+    "vite": "^8.1.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@skybridge/devtools": "2.1.2",
+    "@skybridge/vite-plugin": "2.1.2",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "alpic": "1.188.6",
+    "tar": "^7.5.24",
+    "tsx": "^4.23.1",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

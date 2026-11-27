@@ -1,0 +1,49 @@
+# Du Bruit dans la Cuisine | Recipe planner
+
+An MCP App proof of concept for shoppers who want to adapt a recipe and decide which bakeware they need. The French-language widget compares two madeleine tins by price and batch count, and accounts for equipment the shopper already owns.
+
+- [Customer scope of work](SPEC.md)
+- [Alpic Playground](https://du-bruit-recipe-plan-9e77d48a.alpic.live/try)
+- [Hosted MCP endpoint](https://du-bruit-recipe-plan-9e77d48a.alpic.live/mcp)
+
+## Run locally
+
+Prerequisites are Node.js 24, npm, and Go 1.25 or later. Run these commands in the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [Skybridge DevTools](http://localhost:3000/) and select **planifier-recette**. The Streamable HTTP MCP endpoint is [http://localhost:3000/mcp](http://localhost:3000/mcp). Local development requires zero environment variables or catalog credentials.
+
+For a reproducible test, invoke the tool with:
+
+```json
+{
+  "recipeId": "feta-basilic",
+  "quantity": 24,
+  "budgetCents": 2000,
+  "ownedEquipment": ["bowl", "whisk"]
+}
+```
+
+The initial plan selects the 12-cavity Patisse tin for two batches. Select the Lékué tin for three batches, then mark the tin as already owned and enter eight cavities to calculate three batches with a €0 tin cost.
+
+## Check and build
+
+```sh
+npm run check
+npm run build
+npm start
+```
+
+Use a separate terminal or stop the dev server before starting the production build. Changes to the Go source require restarting the dev command or running `npm run build:go` again.
+
+## How it works
+
+- `planner/` contains the Go planner and embedded catalog snapshot. The planner scales ingredients, compares equipment against the budget, and calculates whole batches.
+- `src/server.ts` exposes the Go planner as a read-only Skybridge tool. The React view calls that same tool after each change.
+- Each request runs a short-lived native Go binary with a five-second deadline. On Alpic, the build script installs a pinned, checksum-verified Go toolchain if needed. Go is needed for builds only.
+
+Recipes, product images, and reference prices come from the retailer's public pages. The sweet recipe is normalized to an estimated yield of 12 madeleines for the demo. The prototype holds no customer data and links directly to the retailer for product details.
