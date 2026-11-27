@@ -1,35 +1,35 @@
-# Du Bruit dans la Cuisine | Cadrage du projet
+# Du Bruit dans la Cuisine | Périmètre de la mission
 
-## En bref
+**Projet proposé · Conseil recette et choix du matériel**
 
-Un client qui choisit une recette doit encore déterminer de quel matériel il a besoin. Ce prototype prolonge le conseil en boutique dans une conversation. À partir d'une recette, du nombre de pièces à préparer, du matériel déjà à la maison et du budget, le client obtient une liste adaptée et peut retrouver le produit sur le site marchand.
+Un client sait ce qu’il veut cuisiner. Il lui reste à adapter la recette, à faire le point sur le matériel qu’il possède et à choisir ce qu’il lui manque. Le projet prolonge le conseil en boutique dans une conversation en français. Le client obtient une fiche de préparation adaptée à son projet et peut ouvrir la fiche du produit qui lui convient.
 
-## Besoins
+## Ce que le prototype doit permettre
 
-- Comprendre en français le projet du client, par exemple 24 madeleines salées avec un budget de 20 €.
-- Adapter les quantités, identifier le matériel manquant et comparer deux moules par capacité, nombre de fournées et prix.
-- Permettre de changer de quantité, de budget ou de moule dans la fiche. Si le client a déjà un moule, proposer d'indiquer sa capacité.
-- Indiquer quand aucun moule ne respecte le budget. Le site marchand reste la référence pour le prix et la disponibilité.
+- **Préparer la recette.** À partir d’une demande en français, afficher les ingrédients pour le nombre de pièces souhaité et le matériel à prévoir. Le client peut modifier la recette, la quantité et le budget dans la fiche.
+- **Choisir un moule.** Comparer les modèles par capacité, matière, prix indicatif et nombre de fournées. Indiquer le montant restant ou le dépassement du budget consacré au moule.
+- **Utiliser son propre matériel.** Cocher le matériel déjà disponible et, si le client possède un moule, calculer les fournées à partir du nombre d’empreintes qu’il indique.
+- **Retrouver le produit.** Ouvrir sa fiche sur le site de Du Bruit dans la Cuisine pour consulter le prix et la disponibilité à jour.
 
-## Périmètre et étapes
+## Jalons et livrables
 
-| Étape | Livrable | Durée indicative |
+| Jalon | Livrable | Calendrier indicatif |
 | --- | --- | --- |
-| 1 · Prototype | Deux recettes de madeleines, deux moules du catalogue public, fiche interactive et liens produit. Démo Alpic et code reproductible localement. | Une demi-journée |
-| 2 · Pilote | Valider les recommandations avec l'équipe e-commerce. Connecter le catalogue, tester une catégorie élargie et mesurer les clics vers les fiches produit. | Une semaine après accès au catalogue |
-| 3 · Extension | Évaluer le pilote, puis décider d'ajouter des familles de recettes et, selon les données disponibles, la disponibilité en magasin. | À estimer après le pilote |
+| **1. Prototype** | Fiche interactive avec deux recettes de madeleines et deux moules du catalogue public. Mise à disposition dans le Playground Alpic, code avec guide de démarrage et courte vidéo de démonstration. | Une demi-journée |
+| **2. Pilote** | Recommandations validées avec l’équipe e-commerce, catalogue marchand connecté en lecture et premiers essais sur une famille de recettes supplémentaire. | Une semaine après validation du prototype et accès au catalogue |
+| **3. Bilan du pilote** | Synthèse des essais, des retours clients et des clics vers les fiches produit. Décision sur les prochaines familles de recettes à couvrir. | Après deux semaines d’essai |
 
-Le prototype utilise un relevé des fiches publiques. L'intégration au catalogue en temps réel et le panier sont prévus pour une étape ultérieure.
+Le premier jalon utilise un relevé des fiches publiques et fonctionne sans compte client. Le panier, le paiement et la réservation en boutique sont hors périmètre du prototype. Avant le pilote, l’équipe e-commerce valide les règles de recommandation et confirme les données catalogue accessibles.
 
-## Recette de validation
+## Validation du prototype
 
-Exécuter les scénarios ci-dessous dans le Playground Alpic. Vérifier ensuite l'affichage et les interactions dans ChatGPT ou Claude si un client est disponible.
+Dans le Playground Alpic, lancer le premier scénario dans une nouvelle conversation, puis effectuer les suivants dans la fiche. Comparer chaque résultat à l’attendu et rejouer tout scénario corrigé. Si un client ChatGPT ou Claude compatible est disponible, y répéter le parcours.
 
 | Scénario | Résultat attendu |
 | --- | --- |
-| 24 madeleines salées, budget de 20 €, saladier et fouet déjà disponibles | Quantités doublées. Le moule à 12 empreintes donne deux fournées. Le moule à 9 empreintes donne trois fournées. |
-| Ajouter un moule déjà possédé de 8 empreintes | Trois fournées. Le budget matériel recommandé passe à 0 €. |
-| Abaisser le budget à 10 € | Les deux modèles sont signalés au-dessus du budget. La recette reste consultable. |
-| Passer à la recette sucrée | La fiche affiche les ingrédients correspondants et conserve les contraintes du client. |
+| Demander 24 madeleines salées, avec un saladier, un fouet et 20 € pour le moule. | La recette est doublée. Le moule Patisse à 19,95 € donne deux fournées et laisse 0,05 €. Le moule Lékué donne trois fournées. |
+| Sélectionner le Lékué, puis indiquer un moule déjà possédé de 8 empreintes. | La sélection affiche trois fournées. Avec le moule déjà disponible, la fiche conserve trois fournées et affiche 0 € de dépense pour le moule. |
+| Décocher le moule déjà possédé et abaisser le budget à 10 €. | Les deux modèles sont signalés hors budget. La recette reste consultable. |
+| Choisir les madeleines au lemon curd, puis remettre le budget à 20 € et ouvrir le moule retenu. | La recette change en conservant la quantité et le matériel déclaré. Le lien ouvre la fiche du moule sélectionné. |
 
-La photo et les liens renvoient aux fiches publiques de l'enseigne. Le prototype est réalisé dans le cadre de l'exercice Alpic.
+[Essayer le prototype dans le Playground Alpic](https://du-bruit-recipe-plan-9e77d48a.alpic.live/try)
