@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useOpenExternal, useUser } from "skybridge/web";
 import { MadeleineShell } from "../components/MadeleineShell.js";
 import { RecipeCard } from "../components/RecipeCard.js";
-import { useRecipePlan } from "../useRecipePlan.js";
+import { useRecipePlan } from "../hooks/useRecipePlan.js";
 import "../recipe.css";
 
 export default function RecipeView() {
