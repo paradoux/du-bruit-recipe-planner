@@ -28,7 +28,10 @@ export const app = new Skybridge({
       view: {
         component: "planifier-recette",
         description: "Fiche interactive en français avec quantités, matériel et comparaison de moules.",
-        csp: { resourceDomains: [store], redirectDomains: [store] },
+        csp: {
+          resourceDomains: [store, "https://fonts.googleapis.com", "https://fonts.gstatic.com"],
+          redirectDomains: [store],
+        },
       },
     },
     async (input) => {
