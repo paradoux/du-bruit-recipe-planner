@@ -11,7 +11,7 @@ In the Playground, select **Que me manque-t-il pour pâtisser ?** to try the equ
 
 ## Run locally
 
-Prerequisites are Node.js 24, npm, and Go 1.25 or later. Run the commands from the repository root.
+Prerequisites are Node.js 24 and npm. Run the commands from the repository root.
 
 If you use nvm, run `nvm use` to select Node.js 24 from `.nvmrc`. If nvm reports that the version is missing, run `nvm install`, then `nvm use`. With any Node.js installer, confirm that `node -v` shows `v24.x` before installing dependencies.
 
@@ -49,12 +49,11 @@ npm run build
 npm start
 ```
 
-Use a separate terminal or stop the dev server before starting the production build. Changes to the Go source require restarting the dev command or running `npm run build:go` again.
+Use a separate terminal or stop the dev server before starting the production build. Alpic runs the same `npm run build` command.
 
 ## How it works
 
-- `planner/` contains the Go planner and embedded catalog snapshot. The planner scales ingredients, checks budget and oven time, and calculates the largest smaller batch plan that fits.
-- `src/server.ts` exposes the Go planner as a read-only Skybridge tool. The React view calls that same tool after each change.
-- Each request runs a short-lived native Go binary with a five-second deadline. On Alpic, the build script installs a pinned, checksum-verified Go toolchain if needed. Go is needed for builds only.
+- `src/planner.ts` scales ingredients, checks budget and oven time, and calculates the largest smaller batch plan that fits using the catalog in `src/catalog.ts`.
+- `src/server.ts` calls the planner directly from the read-only Skybridge tool. The React view calls that same tool after each change.
 
 Recipes, product images, and reference prices come from the retailer's public pages. The sweet recipe is normalized to an estimated yield of 12 madeleines for the demo. The prototype holds no customer data and links directly to the retailer for product details.
