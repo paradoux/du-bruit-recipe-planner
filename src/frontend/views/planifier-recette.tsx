@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useOpenExternal, useUser } from "skybridge/web";
-import { MadeleineShell } from "../features/recipe-planner/components/MadeleineShell.js";
-import { RecipeCard } from "../features/recipe-planner/components/RecipeCard.js";
-import { useRecipePlan } from "../features/recipe-planner/useRecipePlan.js";
-import "../features/recipe-planner/recipe.css";
+import { MadeleineShell } from "../components/MadeleineShell.js";
+import { RecipeCard } from "../components/RecipeCard.js";
+import { useRecipePlan } from "../useRecipePlan.js";
+import "../recipe.css";
 
 export default function RecipeView() {
   const { theme } = useUser();

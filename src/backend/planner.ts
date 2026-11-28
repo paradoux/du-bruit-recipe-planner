@@ -1,5 +1,5 @@
 import { catalog } from "./catalog.js";
-import type { PlanInput, PlannerResult } from "./contract.js";
+import type { PlanInput, PlannerResult } from "../shared/contract.js";
 
 type CatalogRecipe = typeof catalog.recipes[number];
 type PanOption = PlannerResult["options"][number];

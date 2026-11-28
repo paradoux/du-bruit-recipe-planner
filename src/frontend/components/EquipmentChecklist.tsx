@@ -1,4 +1,4 @@
-import type { RecipePlan } from "../../../contract.js";
+import type { RecipePlan } from "../../shared/contract.js";
 import type { OwnedEquipmentId } from "../recipe-plan.js";
 import { euros } from "../formatting.js";
 

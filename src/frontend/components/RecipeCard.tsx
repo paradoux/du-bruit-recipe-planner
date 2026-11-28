@@ -1,4 +1,4 @@
-import type { PlanInput, RecipePlan } from "../../../contract.js";
+import type { PlanInput, RecipePlan } from "../../shared/contract.js";
 import type { OwnedEquipmentId, RecipeImages } from "../recipe-plan.js";
 import { plural } from "../formatting.js";
 import { EquipmentChecklist } from "./EquipmentChecklist.js";

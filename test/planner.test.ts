@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { planInput, type PlanInput } from "../src/contract.js";
-import { planRecipe } from "../src/planner.js";
+import { planInput, type PlanInput } from "../src/shared/contract.js";
+import { planRecipe } from "../src/backend/planner.js";
 
 function makePlan(overrides: Partial<PlanInput> = {}) {
   return planRecipe(planInput.parse({ recipeId: "feta-basilic", quantity: 24, ...overrides }));

@@ -1,4 +1,4 @@
-import type { PlanInput, RecipePlan } from "../../contract.js";
+import type { PlanInput, RecipePlan } from "../shared/contract.js";
 
 export type OvenPlan = NonNullable<RecipePlan["oven"]>;
 export type PanOption = RecipePlan["options"][number];

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PlanInput, RecipePlan } from "../../../contract.js";
+import type { PlanInput, RecipePlan } from "../../shared/contract.js";
 import type { OvenPlan, PanOption } from "../recipe-plan.js";
 import { euros, ovenTime } from "../formatting.js";
 import { BatchDiagram } from "./BatchDiagram.js";
