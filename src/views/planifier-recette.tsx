@@ -105,6 +105,7 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
   const { request, recipe, equipment, options, ownedOven, quantityAlternative } = plan;
   const ownsPan = request.ownedEquipment.includes("pan");
   const selection = options.find((item) => item.id === plan.selectedPanId);
+  const budgetOverrun = -(selection?.budgetRemainingCents ?? 0);
   const ownedPanTooSlow = ownedOven ? overTime(ownedOven) > 0 : false;
   const alternativePan = options.find((item) => item.id === quantityAlternative?.panId);
   const tools = equipment.filter((item) => item.id !== "pan");
@@ -193,9 +194,9 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
           <Stat
             label="Dépense moule"
             value={plan.panCostCents === null ? "—" : euros(plan.panCostCents)}
-            detail={selection && selection.budgetRemainingCents !== null
-              ? <BudgetChip remaining={selection.budgetRemainingCents} />
-              : ownsPan ? <span className="chip good">Votre moule</span> : undefined}
+            detail={budgetOverrun > 0
+              ? <BudgetWarning overrun={budgetOverrun} />
+              : ownsPan && !selection ? <span className="chip good">Votre moule</span> : undefined}
           />
         </dl>
         )}
@@ -265,7 +266,6 @@ function RecipeCard({ plan, images, isPending, isError, update }: {
                   selected={plan.selectedPanId === option.id}
                   limit={request.maxBakeMinutes}
                   scale={Math.max(request.maxBakeMinutes ?? 0, ...options.map((item) => item.oven.maxMinutes))}
-                  hasBudget={request.budgetCents !== null}
                   onSelect={() => revise({ selectedPanId: option.id })}
                 />
               ))}
@@ -435,10 +435,8 @@ function TimeChip({ oven, limit }: { oven: Oven; limit: number }) {
     : <span className="chip good">Tient en {limit} min</span>;
 }
 
-function BudgetChip({ remaining }: { remaining: number }) {
-  return remaining >= 0
-    ? <span className="chip good">{euros(remaining)} de marge</span>
-    : <span className="chip bad">+{euros(-remaining)} sur le budget</span>;
+function BudgetWarning({ overrun }: { overrun: number }) {
+  return <span className="chip bad">+{euros(overrun)} sur le budget</span>;
 }
 
 function Shell({ filled }: { filled: boolean }) {
@@ -535,16 +533,16 @@ function OwnedPan({ request, ownedOven, tooSlow, hasSelection, disabled, revise 
   );
 }
 
-function PanCard({ option, image, selected, limit, scale, hasBudget, onSelect }: {
+function PanCard({ option, image, selected, limit, scale, onSelect }: {
   option: PanOption;
   image?: string;
   selected: boolean;
   limit: number | null;
   scale: number;
-  hasBudget: boolean;
   onSelect: () => void;
 }) {
   const over = overTime(option.oven);
+  const budgetOverrun = -(option.budgetRemainingCents ?? 0);
   const percent = (minutes: number) => `${Math.min(100, (minutes / scale) * 100)}%`;
 
   return (
@@ -575,10 +573,12 @@ function PanCard({ option, image, selected, limit, scale, hasBudget, onSelect }:
           {limit !== null && <span className="oven-limit" style={{ left: percent(limit) }} />}
         </span>
 
-        <span className="pan-chips">
-          {hasBudget && option.budgetRemainingCents !== null && <BudgetChip remaining={option.budgetRemainingCents} />}
-          {limit !== null && <TimeChip oven={option.oven} limit={limit} />}
-        </span>
+        {(budgetOverrun > 0 || limit !== null) && (
+          <span className="pan-chips">
+            {budgetOverrun > 0 && <BudgetWarning overrun={budgetOverrun} />}
+            {limit !== null && <TimeChip oven={option.oven} limit={limit} />}
+          </span>
+        )}
       </span>
     </label>
   );
