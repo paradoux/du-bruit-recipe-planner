@@ -5,7 +5,7 @@ An MCP App proof of concept for shoppers who want to adapt a recipe and decide w
 - [Customer scope of work](SPEC.md)
 - [Alpic Playground](https://du-bruit-recipe-plan-9e77d48a.alpic.live/try)
 - [Hosted MCP endpoint](https://du-bruit-recipe-plan-9e77d48a.alpic.live/mcp)
-- [Customer demo video](https://github.com/paradoux/du-bruit-recipe-planner/releases/tag/v1.1.0)
+- [Customer demo video](https://www.loom.com/share/1be0f7d11d2b40e6806da7da1eaeb1be)
 
 In the Playground, select **Que me manque-t-il pour pâtisser ?** to try the equipment checklist, or **24 madeleines en 30 min au four** for the time and budget walkthrough.
 
