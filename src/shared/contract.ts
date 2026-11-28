@@ -9,10 +9,20 @@ export const panIds = ["patisse-12", "lekue-9"] as const;
 export const planInput = z.object({
   recipeId: z.enum(recipeIds).describe("feta-basilic pour les madeleines salées, lemon-curd pour la version sucrée."),
   quantity: z.number().int().min(1).max(120).describe("Nombre de madeleines souhaitées. Utiliser 12 si non précisé."),
-  budgetCents: z.number().int().min(0).max(100_000).nullable().default(null)
-    .describe("Budget uniquement pour le moule en centimes d'euro. 20 € = 2000. Null si aucun budget communiqué."),
-  maxBakeMinutes: z.number().int().min(1).max(600).nullable().default(null)
-    .describe("Temps maximal de cuisson au four seul, en minutes, si explicitement indiqué. Null si seule l'heure de service ou la durée totale est donnée."),
+  budgetCents: z.union([
+    z.number().int().min(0).max(100_000).meta({ title: "Saisir un budget en centimes" }),
+    z.null().meta({ title: "Aucun budget indiqué" }),
+  ]).default(null).meta({
+    title: "Budget du moule",
+    description: "Budget uniquement pour le moule en centimes d’euro (20 € = 2000). Null si aucun budget communiqué.",
+  }),
+  maxBakeMinutes: z.union([
+    z.number().int().min(1).max(600).meta({ title: "Saisir une durée en minutes" }),
+    z.null().meta({ title: "Aucune limite de cuisson indiquée" }),
+  ]).default(null).meta({
+    title: "Temps maximal au four",
+    description: "Temps maximal de cuisson au four seul, en minutes, si explicitement indiqué. Null si seule l’heure de service ou la durée totale est donnée.",
+  }),
   ownedEquipment: z.array(z.enum(ownedEquipmentIds)).max(ownedEquipmentIds.length).default([])
     .describe("Matériel déclaré disponible. bowl = saladier, whisk = fouet, zester = zesteur, pan = moule à madeleines, large-bowl = grand bol, fork = fourchette, fine-grater = râpe fine. Inclure seulement ce que la personne déclare avoir."),
   ownedPanCapacity: z.number().int().min(1).max(48).optional()

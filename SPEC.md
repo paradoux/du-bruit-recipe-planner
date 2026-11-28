@@ -23,7 +23,9 @@ Le premier jalon utilise un relevé des fiches publiques et fonctionne sans comp
 
 ## Validation du prototype
 
-Dans le Playground Alpic, lancer le premier scénario dans une nouvelle conversation, puis effectuer les suivants dans la fiche. Comparer chaque résultat à l’attendu et rejouer tout scénario corrigé. Si un client ChatGPT ou Claude compatible est disponible, y répéter le parcours.
+Dans Skybridge DevTools, les champs de budget du moule et de temps au four proposent chacun une valeur à saisir dans l’unité indiquée ou une option explicite si aucune contrainte n’est précisée.
+
+Dans le Playground Alpic, lancer le premier scénario dans une nouvelle conversation, puis effectuer les suivants dans la fiche. Comparer chaque résultat à l’attendu et rejouer tout scénario corrigé.
 
 | Scénario | Résultat attendu |
 | --- | --- |
