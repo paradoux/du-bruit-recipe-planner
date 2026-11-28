@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import type { PlanInput } from "../../../contract.js";
+import type { PlanInput } from "../../shared/contract.js";
 
 export function PlanSettings({ request, disabled, onSubmit }: {
   request: PlanInput;

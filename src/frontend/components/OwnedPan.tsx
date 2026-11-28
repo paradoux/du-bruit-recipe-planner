@@ -1,4 +1,4 @@
-import type { PlanInput, RecipePlan } from "../../../contract.js";
+import type { PlanInput, RecipePlan } from "../../shared/contract.js";
 import { batches, ovenTime, overTime } from "../formatting.js";
 
 export function OwnedPan({ capacity, ownedOven, tooSlow, hasSelection, disabled, onRevise }: {

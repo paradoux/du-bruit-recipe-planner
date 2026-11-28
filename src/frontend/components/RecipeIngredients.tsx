@@ -1,4 +1,4 @@
-import type { RecipePlan } from "../../../contract.js";
+import type { RecipePlan } from "../../shared/contract.js";
 import { plural } from "../formatting.js";
 
 const amount = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });

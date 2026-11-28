@@ -53,11 +53,9 @@ Use a separate terminal or stop the dev server before starting the production bu
 
 ## How it works
 
-- `src/planner.ts` scales ingredients, checks budget and oven time, and calculates the largest smaller batch plan that fits using the catalog in `src/catalog.ts`.
-- `src/server.ts` calls the planner directly from the read-only Skybridge tool. The React view calls that same tool after each change.
+- `src/backend/` contains the Node.js planner, embedded catalog data, and read-only MCP tool registration.
+- `src/frontend/` contains the React widget, styles, and Skybridge hooks. The registered view is `src/frontend/views/planifier-recette.tsx`.
+- `src/shared/contract.ts` defines the tool schemas and types used on both sides.
+- `src/server.ts` and `src/index.ts` wire the backend into Skybridge.
 
 Recipes, product images, and reference prices come from the retailer's public pages. The sweet recipe is normalized to an estimated yield of 12 madeleines for the demo. The prototype holds no customer data and links directly to the retailer for product details.
-
-## Frontend structure
-
-`src/views/planifier-recette.tsx` is the Skybridge view entry point. `src/features/recipe-planner/` holds the recipe card, its styles, and the hook that recalculates the plan.

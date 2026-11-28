@@ -1,4 +1,4 @@
-import type { PlanInput, RecipePlan } from "../../../contract.js";
+import type { PlanInput, RecipePlan } from "../../shared/contract.js";
 import type { PanOption, RecipeImages } from "../recipe-plan.js";
 import { euros, ovenTime, overTime } from "../formatting.js";
 import { OwnedPan } from "./OwnedPan.js";

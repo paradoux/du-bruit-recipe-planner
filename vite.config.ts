@@ -2,7 +2,7 @@ import { skybridge } from "@skybridge/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [skybridge()],
+  plugins: [skybridge({ viewsDir: "src/frontend/views" })],
   server: {
     forwardConsole: {
       unhandledErrors: true,

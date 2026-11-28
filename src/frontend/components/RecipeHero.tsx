@@ -1,4 +1,4 @@
-import type { PlanInput, RecipePlan } from "../../../contract.js";
+import type { PlanInput, RecipePlan } from "../../shared/contract.js";
 
 const recipes: { id: PlanInput["recipeId"]; label: string; note: string }[] = [
   { id: "feta-basilic", label: "Feta & basilic", note: "Salée" },

@@ -1,4 +1,4 @@
-import type { PlannerResult } from "./contract.js";
+import type { PlannerResult } from "../shared/contract.js";
 
 type CatalogEquipment = PlannerResult["equipment"][number];
 

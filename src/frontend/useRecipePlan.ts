@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useCallTool, useToolInfo } from "../../helpers.js";
-import type { PlanInput, RecipePlan } from "../../contract.js";
+import { useCallTool, useToolInfo } from "./skybridge-hooks.js";
+import type { PlanInput, RecipePlan } from "../shared/contract.js";
 import type { RecipeImages } from "./recipe-plan.js";
 
 export function useRecipePlan() {
