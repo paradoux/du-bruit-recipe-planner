@@ -58,3 +58,7 @@ Use a separate terminal or stop the dev server before starting the production bu
 - Each request runs a short-lived native Go binary with a five-second deadline. On Alpic, the build script installs a pinned, checksum-verified Go toolchain if needed. Go is needed for builds only.
 
 Recipes, product images, and reference prices come from the retailer's public pages. The sweet recipe is normalized to an estimated yield of 12 madeleines for the demo. The prototype holds no customer data and links directly to the retailer for product details.
+
+## Frontend structure
+
+`src/views/planifier-recette.tsx` is the Skybridge view entry point. `src/features/recipe-planner/` holds the recipe card, its styles, and the hook that recalculates the plan.
