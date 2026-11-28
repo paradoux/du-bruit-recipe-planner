@@ -93,12 +93,6 @@ const planFields = {
   }).nullable(),
 };
 
-export const plannerResult = z.object({
-  ...planFields,
-  recipe,
-  options: z.array(pan),
-});
-
 export const resultSchema = z.object({
   ...planFields,
   recipe: recipe.omit({ imageUrl: true }),
@@ -107,3 +101,7 @@ export const resultSchema = z.object({
 
 export type PlanInput = z.infer<typeof planInput>;
 export type RecipePlan = z.infer<typeof resultSchema>;
+export type PlannerResult = Omit<RecipePlan, "recipe" | "options"> & {
+  recipe: z.infer<typeof recipe>;
+  options: z.infer<typeof pan>[];
+};

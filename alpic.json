@@ -1,4 +1,4 @@
 {
   "$schema": "https://assets.alpic.ai/alpic.json",
-  "buildCommand": "sh scripts/build-alpic.sh"
+  "buildCommand": "npm run build"
 }

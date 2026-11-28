@@ -1,19 +1,8 @@
-import { execFile } from "node:child_process";
-import { resolve } from "node:path";
-import { promisify } from "node:util";
 import { Skybridge } from "skybridge/server";
-import { planInput, plannerResult, resultSchema, type PlanInput } from "./contract.js";
+import { planInput, resultSchema } from "./contract.js";
+import { planRecipe } from "./planner.js";
 
-const runFile = promisify(execFile);
 const store = "https://www.dubruitdanslacuisine.fr";
-
-async function planRecipe(input: PlanInput) {
-  const { stdout } = await runFile(resolve("dist/recipe-planner"), [JSON.stringify(input)], {
-    timeout: 5_000,
-    maxBuffer: 64 * 1024,
-  });
-  return plannerResult.parse(JSON.parse(stdout));
-}
 
 export const app = new Skybridge({
   name: "du-bruit-recipe-planner",
@@ -34,8 +23,8 @@ export const app = new Skybridge({
         },
       },
     },
-    async (input) => {
-      const { recipe, options, ...plan } = await planRecipe(input);
+    (input) => {
+      const { recipe, options, ...plan } = planRecipe(input);
       const { imageUrl: recipeImage, ...recipeContent } = recipe;
       return {
         structuredContent: {
